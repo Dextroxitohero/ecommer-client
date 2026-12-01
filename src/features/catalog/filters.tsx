@@ -16,10 +16,10 @@ type Props = {
   onApplied?: () => void;
 };
 export const orders = [
-  ["newest", "Más recientes"],
-  ["price_asc", "Menor precio"],
-  ["price_desc", "Mayor precio"],
-  ["name_asc", "Nombre A–Z"],
+  ["newest", "Newest"],
+  ["price_asc", "Price: low to high"],
+  ["price_desc", "Price: high to low"],
+  ["name_asc", "Name A–Z"],
 ];
 function FilterForm({ query, categories, brands, onApplied }: Props) {
   const params = new URLSearchParams(query);
@@ -66,12 +66,12 @@ function FilterForm({ query, categories, brands, onApplied }: Props) {
       onSubmit={(e) => {
         e.preventDefault();
         submit(e.currentTarget);
-        // Sólo el botón explícito cierra el panel móvil; los cambios automáticos lo mantienen abierto.
+        // Only the explicit button closes the mobile sheet; automatic submits keep it open.
         if ((e.nativeEvent as SubmitEvent).submitter) onApplied?.();
       }}
     >
       <label>
-        Buscar
+        Search
         <input
           name="q"
           defaultValue={params.get("q") ?? ""}
@@ -85,8 +85,8 @@ function FilterForm({ query, categories, brands, onApplied }: Props) {
       </label>
       {(
         [
-          ["category", "Categoría", categories],
-          ["brand", "Marca", brands],
+          ["category", "Category", categories],
+          ["brand", "Brand", brands],
         ] as const
       ).map(([name, label, items]) => (
         <label key={name}>
@@ -96,7 +96,7 @@ function FilterForm({ query, categories, brands, onApplied }: Props) {
             defaultValue={params.get(name) ?? ""}
             onChange={(e) => e.target.form?.requestSubmit()}
           >
-            <option value="">Todas</option>
+            <option value="">All</option>
             {items.map((i) => (
               <option key={i.id} value={i.slug}>
                 {i.name}
@@ -106,8 +106,8 @@ function FilterForm({ query, categories, brands, onApplied }: Props) {
         </label>
       ))}
       {[
-        ["minPriceCents", "Precio mínimo (MXN)"],
-        ["maxPriceCents", "Precio máximo (MXN)"],
+        ["minPriceCents", "Min price (MXN)"],
+        ["maxPriceCents", "Max price (MXN)"],
       ].map(([name, label]) => (
         <label key={name}>
           {label}
@@ -124,18 +124,18 @@ function FilterForm({ query, categories, brands, onApplied }: Props) {
         </label>
       ))}
       <label>
-        Disponibilidad
+        Availability
         <select
           name="inStock"
           defaultValue={params.get("inStock") ?? ""}
           onChange={(e) => e.target.form?.requestSubmit()}
         >
-          <option value="">Todas</option>
-          <option value="true">Disponibles</option>
-          <option value="false">Agotados</option>
+          <option value="">All</option>
+          <option value="true">In stock</option>
+          <option value="false">Sold out</option>
         </select>
       </label>
-      <Button className="min-h-11">Aplicar filtros</Button>
+      <Button className="min-h-11">Apply filters</Button>
     </form>
   );
 }
@@ -147,14 +147,14 @@ export function CatalogFilters({
   return (
     <>
       <aside className="hidden lg:block">
-        <h2 className="mb-5 text-xl font-bold">Filtros</h2>
+        <h2 className="mb-5 text-xl font-bold">Filters</h2>
         <FilterForm {...props} />
       </aside>
       <div className="lg:hidden">
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
             <Button variant="outline" className="min-h-11">
-              Filtros{active > 0 && ` (${active})`}
+              Filters{active > 0 && ` (${active})`}
             </Button>
           </SheetTrigger>
           <SheetContent
@@ -162,7 +162,7 @@ export function CatalogFilters({
             className="overflow-auto p-6"
             aria-describedby={undefined}
           >
-            <SheetTitle>Filtros</SheetTitle>
+            <SheetTitle>Filters</SheetTitle>
             <FilterForm {...props} onApplied={() => setOpen(false)} />
           </SheetContent>
         </Sheet>
@@ -175,7 +175,7 @@ export function Sort({ query }: { query: string }) {
   const params = new URLSearchParams(query);
   return (
     <label>
-      Ordenar{" "}
+      Sort by{" "}
       <select
         className="control"
         value={params.get("sort") ?? "newest"}

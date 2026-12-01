@@ -3,11 +3,11 @@ import { Card } from "@/components/ui/card";
 export default function Admin() {
   return (
     <>
-      <h1 className="page-title">Panel de control</h1>
+      <h1 className="page-title">Dashboard</h1>
       <div className="grid gap-4 sm:grid-cols-2">
         {[
-          ["categories", "Categorías", "Consulta y da de alta categorías."],
-          ["brands", "Marcas", "Consulta y da de alta marcas."],
+          ["categories", "Categories", "View and create categories."],
+          ["brands", "Brands", "View and create brands."],
         ].map(([k, title, text]) => (
           <Link key={k} href={"/admin/" + k} className="rounded-xl">
             <Card className="h-full gap-2 p-6 transition-colors hover:bg-muted">

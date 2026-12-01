@@ -4,7 +4,7 @@ import { CatalogError } from "@/lib/api/errors";
 import { ProductList } from "@/features/catalog/product-list";
 import { CatalogFilters, Sort } from "@/features/catalog/filters";
 import { money } from "@/lib/catalog";
-export const metadata = { title: "Catálogo" };
+export const metadata = { title: "Catalog" };
 type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
@@ -45,19 +45,19 @@ export default async function Products({ searchParams }: Props) {
     ([k]) => !["page", "sort", "limit"].includes(k),
   );
   const names: Record<string, string> = {
-    q: "Búsqueda",
-    brand: "Marca",
-    category: "Categoría",
-    minPriceCents: "Mínimo MXN",
-    maxPriceCents: "Máximo MXN",
-    inStock: "Disponibilidad",
+    q: "Search",
+    brand: "Brand",
+    category: "Category",
+    minPriceCents: "Min MXN",
+    maxPriceCents: "Max MXN",
+    inStock: "Availability",
   };
   return (
     <div className="container-page py-12">
       <Link href="/" className="text-sm">
-        Inicio
+        Home
       </Link>
-      <h1 className="page-title">Catálogo</h1>
+      <h1 className="page-title">Catalog</h1>
       <div className="grid items-start gap-6 lg:grid-cols-[230px_minmax(0,1fr)]">
         <CatalogFilters
           query={qs}
@@ -67,7 +67,7 @@ export default async function Products({ searchParams }: Props) {
         />
         <section>
           <div className="section-heading">
-            <h2>{page ? page.meta.total + " productos" : "Resultados"}</h2>
+            <h2>{page ? page.meta.total + " products" : "Results"}</h2>
             <Sort query={qs} />
           </div>
           <div className="mb-5 flex flex-wrap gap-2">
@@ -76,22 +76,22 @@ export default async function Products({ searchParams }: Props) {
                 className="chip hover:bg-accent"
                 key={k}
                 href={href(k)}
-                aria-label={"Quitar filtro " + names[k]}
+                aria-label={"Remove filter " + names[k]}
               >
                 {names[k]} ·{" "}
                 {k.endsWith("Cents")
                   ? money(Number(v))
                   : k === "inStock"
                     ? v === "true"
-                      ? "Disponibles"
-                      : "Agotados"
+                      ? "In stock"
+                      : "Sold out"
                     : v}{" "}
                 ×
               </Link>
             ))}
             {chips.length > 0 && (
               <Link className="underline" href="/products">
-                Limpiar todo
+                Clear all
               </Link>
             )}
           </div>
@@ -100,16 +100,16 @@ export default async function Products({ searchParams }: Props) {
           ) : (
             <p>
               {page
-                ? "No encontramos productos."
-                : "Revisa los filtros y el rango de precios."}{" "}
+                ? "No products found."
+                : "Check the filters and the price range."}{" "}
               <Link href="/products" className="underline">
-                Restablecer catálogo
+                Reset catalog
               </Link>
             </p>
           )}
           {page && page.meta.totalPages > 0 && (
             <nav
-              aria-label="Paginación"
+              aria-label="Pagination"
               className="mt-10 flex flex-wrap items-center justify-center gap-4"
             >
               {page.meta.page > 1 ? (
@@ -120,26 +120,26 @@ export default async function Products({ searchParams }: Props) {
                     String(Math.min(page.meta.totalPages, page.meta.page - 1)),
                   )}
                 >
-                  ← Anterior
+                  ← Previous
                 </Link>
               ) : (
                 <span className="chip opacity-40" aria-disabled="true">
-                  ← Anterior
+                  ← Previous
                 </span>
               )}
               <span aria-current="page">
-                Página {page.meta.page} de {page.meta.totalPages}
+                Page {page.meta.page} of {page.meta.totalPages}
               </span>
               {page.meta.page < page.meta.totalPages ? (
                 <Link
                   className="chip hover:bg-accent"
                   href={href("page", String(page.meta.page + 1))}
                 >
-                  Siguiente →
+                  Next →
                 </Link>
               ) : (
                 <span className="chip opacity-40" aria-disabled="true">
-                  Siguiente →
+                  Next →
                 </span>
               )}
             </nav>

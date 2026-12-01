@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "NOVA ATELIER", template: "%s | NOVA ATELIER" },
-  description: "Catálogo de moda y accesorios de NOVA ATELIER.",
+  description: "Fashion and accessories catalog by NOVA ATELIER.",
   robots: { index: false, follow: false },
 };
 export default function RootLayout({
@@ -11,7 +11,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es-MX">
+    <html lang="en">
       <body>{children}</body>
     </html>
   );

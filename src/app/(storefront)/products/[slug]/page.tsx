@@ -14,7 +14,7 @@ async function product(slug: string) {
   try {
     return (await getProduct(slug)).data;
   } catch (e) {
-    // 400 = slug con formato inválido: para la URL equivale a un producto inexistente.
+    // 400 = malformed slug: for the URL this is the same as a missing product.
     if (e instanceof CatalogError && (e.status === 404 || e.status === 400))
       notFound();
     throw e;
@@ -28,8 +28,8 @@ export default async function Detail({ params }: Props) {
   const p = await product((await params).slug);
   return (
     <article className="container-page py-10">
-      <nav aria-label="Ruta" className="mb-6 text-sm">
-        <Link href="/">Inicio</Link> / <Link href="/products">Catálogo</Link> /{" "}
+      <nav aria-label="Breadcrumb" className="mb-6 text-sm">
+        <Link href="/">Home</Link> / <Link href="/products">Catalog</Link> /{" "}
         {p.name}
       </nav>
       <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
@@ -41,12 +41,12 @@ export default async function Detail({ params }: Props) {
           <h1 className="page-title">{p.name}</h1>
           <VariantSelector variants={p.variants} />
           <Link className="action" href={collectionLink(p.category.slug)}>
-            Seguir explorando ↗
+            Keep exploring ↗
           </Link>
         </div>
       </div>
       <section className="collection max-w-3xl">
-        <h2>Descripción</h2>
+        <h2>Description</h2>
         <p>{p.description}</p>
       </section>
       <Suspense fallback={<RelatedSkeleton />}>
@@ -56,7 +56,7 @@ export default async function Detail({ params }: Props) {
   );
 }
 
-// Consulta secundaria: se resuelve después del 404 y un fallo no oculta el detalle.
+// Secondary query: resolved after the 404 check; a failure never hides the product.
 async function RelatedProducts({ product }: { product: ProductDetail }) {
   const related = await listProducts(
     new URLSearchParams({ category: product.category.slug, limit: "5" }),
@@ -66,7 +66,7 @@ async function RelatedProducts({ product }: { product: ProductDetail }) {
   if (!related.length) return null;
   return (
     <section className="collection">
-      <h2>También te puede interesar</h2>
+      <h2>You may also like</h2>
       <ProductList products={related} />
     </section>
   );
@@ -75,7 +75,7 @@ async function RelatedProducts({ product }: { product: ProductDetail }) {
 function RelatedSkeleton() {
   return (
     <div role="status" className="collection">
-      <span className="sr-only">Cargando productos relacionados</span>
+      <span className="sr-only">Loading related products</span>
       <Skeleton className="mb-5 h-8 w-72" />
       <div className="product-grid">
         {[1, 2, 3, 4].map((i) => (

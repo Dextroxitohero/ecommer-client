@@ -2,7 +2,7 @@
 import { useState } from "react";
 import type { Variant } from "@/types/catalog";
 import { money } from "@/lib/catalog";
-// Sólo los nombres conocidos muestran muestra de color; el resto queda como texto.
+// Only known color names (seed data values) get a swatch; others render as text.
 const swatches: Record<string, string> = {
   Negro: "#171717",
   Blanco: "#ffffff",
@@ -22,7 +22,7 @@ export function VariantSelector({ variants }: { variants: Variant[] }) {
   const active = variants.filter((v) => v.isActive);
   const [id, setId] = useState(preferred(active)?.id);
   const picked = active.find((v) => v.id === id) ?? preferred(active);
-  if (!picked) return <p>Sin variantes disponibles.</p>;
+  if (!picked) return <p>No variants available.</p>;
   return (
     <div className="space-y-5">
       <p className="text-2xl font-semibold">{money(picked.priceCents)}</p>
@@ -32,7 +32,7 @@ export function VariantSelector({ variants }: { variants: Variant[] }) {
         return (
           <fieldset key={field}>
             <legend className="text-sm font-medium">
-              {field === "color" ? "Color" : "Talla"}
+              {field === "color" ? "Color" : "Size"}
               {picked[field] && (
                 <span className="font-normal text-muted-foreground">
                   : {picked[field]}
@@ -67,7 +67,7 @@ export function VariantSelector({ variants }: { variants: Variant[] }) {
                         style={{ background: swatches[value] }}
                       />
                     )}
-                    {value ?? (field === "color" ? "Sin color" : "Única")}
+                    {value ?? (field === "color" ? "No color" : "One size")}
                   </button>
                 );
               })}
@@ -79,9 +79,7 @@ export function VariantSelector({ variants }: { variants: Variant[] }) {
         aria-live="polite"
         className={picked.stock > 0 ? "text-success" : "text-destructive"}
       >
-        {picked.stock > 0
-          ? `Disponible · ${picked.stock} en existencia`
-          : "Agotado"}
+        {picked.stock > 0 ? `In stock · ${picked.stock} available` : "Sold out"}
         <br />
         <small className="text-muted-foreground">SKU {picked.sku}</small>
       </p>

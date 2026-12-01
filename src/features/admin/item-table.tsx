@@ -15,10 +15,10 @@ import { notFound } from "next/navigation";
 export async function ItemTable({ resource }: { resource: Resource }) {
   if (!isDemoAdminEnabled()) notFound();
   const { data } = await listAdmin(resource);
-  const title = resource === "categories" ? "Categorías" : "Marcas";
+  const title = resource === "categories" ? "Categories" : "Brands";
   return (
     <>
-      <p className="text-sm text-muted-foreground">Administración / {title}</p>
+      <p className="text-sm text-muted-foreground">Admin / {title}</p>
       <div className="section-heading">
         <h1 className="page-title mb-0">{title}</h1>
         <CreateDialog resource={resource} />
@@ -28,7 +28,7 @@ export async function ItemTable({ resource }: { resource: Resource }) {
           <Table className="min-w-[480px]">
             <TableHeader>
               <TableRow>
-                {["Nombre", "Slug", "Estado"].map((v) => (
+                {["Name", "Slug", "Status"].map((v) => (
                   <TableHead key={v} className="px-4">
                     {v}
                   </TableHead>
@@ -42,7 +42,7 @@ export async function ItemTable({ resource }: { resource: Resource }) {
                   <TableCell className="font-mono text-xs">{i.slug}</TableCell>
                   <TableCell>
                     <Badge variant={i.isActive ? "default" : "secondary"}>
-                      {i.isActive ? "Activo" : "Inactivo"}
+                      {i.isActive ? "Active" : "Inactive"}
                     </Badge>
                   </TableCell>
                 </TableRow>
@@ -51,7 +51,7 @@ export async function ItemTable({ resource }: { resource: Resource }) {
           </Table>
         ) : (
           <p className="p-6 text-muted-foreground">
-            Aún no hay registros. Usa el botón de alta para crear el primero.
+            No records yet. Use the create button to add the first one.
           </p>
         )}
       </Card>

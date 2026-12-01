@@ -8,20 +8,20 @@ export function StoreFooter() {
         <Link href="/" className="wordmark">
           NOVA ATELIER
         </Link>
-        <nav aria-label="Pie de página" className="flex flex-wrap gap-5">
+        <nav aria-label="Footer" className="flex flex-wrap gap-5">
           <Link href="/products" className="hover:underline">
-            Explorar catálogo
+            Explore catalog
           </Link>
-          <Link href="/#categorias" className="hover:underline">
-            Categorías
+          <Link href="/#categories" className="hover:underline">
+            Categories
           </Link>
           {isDemoAdminEnabled() && (
             <Link href="/admin" className="hover:underline">
-              Administración demo
+              Demo admin
             </Link>
           )}
         </nav>
-        <p className="text-muted-foreground">© Demo local · datos sintéticos</p>
+        <p className="text-muted-foreground">© Local demo · synthetic data</p>
       </div>
     </footer>
   );

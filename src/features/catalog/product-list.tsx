@@ -24,7 +24,7 @@ export function ProductList({ products }: { products: ProductSummary[] }) {
             </h3>
             <p>{range(p)}</p>
             <p className="text-xs text-muted-foreground">
-              {p.inStock ? "Disponible" : "Agotado"}
+              {p.inStock ? "In stock" : "Sold out"}
             </p>
           </Link>
         </li>

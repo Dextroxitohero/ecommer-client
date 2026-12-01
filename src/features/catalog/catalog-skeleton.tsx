@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 export default function CatalogSkeleton() {
   return (
     <div role="status" className="container-page py-12">
-      <span className="sr-only">Cargando catálogo</span>
+      <span className="sr-only">Loading catalog</span>
       <Skeleton className="mb-2 h-4 w-16" />
       <Skeleton className="mb-8 h-10 w-48" />
       <div className="grid items-start gap-6 lg:grid-cols-[230px_minmax(0,1fr)]">

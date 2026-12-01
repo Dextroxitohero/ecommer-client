@@ -17,12 +17,12 @@ export function MobileNav({
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button size="icon" variant="ghost" aria-label="Abrir navegación">
+        <Button size="icon" variant="ghost" aria-label="Open navigation">
           <Menu />
         </Button>
       </SheetTrigger>
       <SheetContent side="left" aria-describedby={undefined} className="p-6">
-        <SheetTitle>Navegación</SheetTitle>
+        <SheetTitle>Navigation</SheetTitle>
         {links.map((l) => (
           <SheetClose asChild key={l.href}>
             <Link className="py-3" href={l.href}>

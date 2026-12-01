@@ -17,15 +17,15 @@ export function ErrorState({
     <section className="container-page max-w-2xl py-16">
       <h1 className="page-title">{title}</h1>
       <Alert variant="destructive">
-        <AlertTitle>Error de conexión</AlertTitle>
+        <AlertTitle>Connection error</AlertTitle>
         <AlertDescription>{message}</AlertDescription>
       </Alert>
       <div className="mt-6 flex flex-wrap items-center gap-4">
         <Button onClick={() => retry()}>
-          <RotateCw /> Reintentar
+          <RotateCw /> Retry
         </Button>
         <Link className="underline" href="/products">
-          Ir al catálogo
+          Go to catalog
         </Link>
       </div>
     </section>

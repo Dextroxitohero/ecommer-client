@@ -1,13 +1,13 @@
-// Rutas compartidas con seeds/image-manifest.json del backend.
+// Paths shared with the backend's seeds/image-manifest.json.
 export const categoryImages: Record<string, string> = Object.fromEntries(
   [
-    "calzado",
-    "camisetas-y-tops",
-    "pantalones",
-    "vestidos-y-faldas",
-    "chamarras-y-abrigos",
-    "bolsos-y-mochilas",
-    "accesorios",
-    "joyeria",
+    "footwear",
+    "tops-and-t-shirts",
+    "pants",
+    "dresses-and-skirts",
+    "jackets-and-coats",
+    "bags-and-backpacks",
+    "accessories",
+    "jewelry",
   ].map((slug) => [slug, `/assets/catalog/${slug}/${slug}-01.jpg`]),
 );

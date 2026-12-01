@@ -26,10 +26,10 @@ export function CatalogImage({
   ) : (
     <span
       role="img"
-      aria-label={alt + " · imagen no disponible"}
+      aria-label={alt + " · image not available"}
       className="absolute inset-0 grid place-items-center bg-muted text-xs text-muted-foreground"
     >
-      Imagen no disponible
+      Image not available
     </span>
   );
 }

@@ -3,9 +3,9 @@ import { Search } from "lucide-react";
 import { MobileNav } from "@/components/mobile-nav";
 
 const links = [
-  { href: "/", title: "Inicio" },
-  { href: "/products", title: "Catálogo" },
-  { href: "/#categorias", title: "Categorías" },
+  { href: "/", title: "Home" },
+  { href: "/products", title: "Catalog" },
+  { href: "/#categories", title: "Categories" },
 ];
 
 export function StoreHeader() {
@@ -18,7 +18,7 @@ export function StoreHeader() {
         <Link href="/" className="wordmark">
           NOVA ATELIER
         </Link>
-        <nav aria-label="Principal" className="hidden gap-6 md:flex">
+        <nav aria-label="Main" className="hidden gap-6 md:flex">
           {links.map((l) => (
             <Link key={l.href} href={l.href} className="hover:underline">
               {l.title}
@@ -32,14 +32,14 @@ export function StoreHeader() {
         >
           <input
             className="w-20 bg-transparent py-2 text-sm sm:w-36"
-            aria-label="Buscar productos"
+            aria-label="Search products"
             name="q"
-            placeholder="Buscar"
+            placeholder="Search"
             maxLength={120}
           />
           <button
             className="grid size-11 place-items-center"
-            aria-label="Buscar"
+            aria-label="Search"
           >
             <Search size={17} />
           </button>

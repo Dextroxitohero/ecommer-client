@@ -36,12 +36,12 @@ function validate(name: string, slug: string): FieldErrors {
   const errors: FieldErrors = {};
   const n = name.trim();
   if (n.length < 2 || n.length > 120)
-    errors.name = "El nombre debe tener entre 2 y 120 caracteres.";
+    errors.name = "Name must be between 2 and 120 characters.";
   if (slug.length < 2 || slug.length > 120)
-    errors.slug = "El slug debe tener entre 2 y 120 caracteres.";
+    errors.slug = "Slug must be between 2 and 120 characters.";
   else if (!SLUG.test(slug))
     errors.slug =
-      "Usa minúsculas sin acentos, números y guiones simples entre palabras.";
+      "Use lowercase letters without accents, numbers and single hyphens between words.";
   return errors;
 }
 
@@ -62,8 +62,8 @@ export function CreateDialog({
     [error, setError] = useState(""),
     [success, setSuccess] = useState("");
   const guard = useRef(false);
-  const noun = resource === "categories" ? "categoría" : "marca";
-  const title = resource === "categories" ? "Nueva categoría" : "Nueva marca";
+  const noun = resource === "categories" ? "category" : "brand";
+  const title = resource === "categories" ? "New category" : "New brand";
 
   function toggle(value: boolean) {
     if (guard.current) return;
@@ -95,17 +95,17 @@ export function CreateDialog({
         isActive: active,
       });
       setOpen(false);
-      setSuccess(`Se creó la ${noun} «${created.data.name}».`);
+      setSuccess(`Created ${noun} "${created.data.name}".`);
       router.refresh();
     } catch (err) {
       if (err instanceof CatalogError && err.status === 409) {
-        setFields({ slug: "Ya existe un registro con este slug." });
+        setFields({ slug: "A record with this slug already exists." });
       } else if (err instanceof CatalogError && err.status === 400) {
-        // Los mensajes de la API están en inglés; se muestran textos en español por campo.
+        // Map API field errors to friendly per-field messages.
         const texts: FieldErrors = {
-          name: "La API rechazó el nombre: usa entre 2 y 120 caracteres.",
-          slug: "La API rechazó el slug: minúsculas, números y guiones simples.",
-          isActive: "La API rechazó el estado activo.",
+          name: "The API rejected the name: use 2 to 120 characters.",
+          slug: "The API rejected the slug: lowercase letters, numbers and single hyphens.",
+          isActive: "The API rejected the active flag.",
         };
         const next: FieldErrors = {};
         for (const d of err.payload?.error.details ?? []) {
@@ -116,13 +116,13 @@ export function CreateDialog({
         if (!Object.keys(next).length) setError(err.message);
       } else if (err instanceof CatalogError && err.status === 404) {
         setError(
-          "La API no tiene habilitado el panel de administración (ENABLE_DEMO_ADMIN).",
+          "The admin panel is not enabled in the API (ENABLE_DEMO_ADMIN).",
         );
       } else {
         setError(
           err instanceof CatalogError
-            ? err.message + " Inténtalo de nuevo."
-            : "No se pudo guardar. Inténtalo de nuevo.",
+            ? err.message + " Please try again."
+            : "Could not save. Please try again.",
         );
       }
     } finally {
@@ -147,12 +147,12 @@ export function CreateDialog({
         <DialogContent>
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>
-            El slug se sugiere a partir del nombre y puedes editarlo antes de
-            guardar.
+            The slug is suggested from the name and you can edit it before
+            saving.
           </DialogDescription>
           <form className="grid gap-4" noValidate onSubmit={submit}>
             <div className="grid gap-2">
-              <Label htmlFor={`${id}-name`}>Nombre</Label>
+              <Label htmlFor={`${id}-name`}>Name</Label>
               <Input
                 id={`${id}-name`}
                 maxLength={120}
@@ -200,7 +200,7 @@ export function CreateDialog({
                 aria-describedby={describe("isActive")}
               />
               <Label htmlFor={`${id}-active`}>
-                {active ? "Activo" : "Inactivo"}
+                {active ? "Active" : "Inactive"}
               </Label>
             </div>
             {fields.isActive && (
@@ -218,7 +218,7 @@ export function CreateDialog({
             )}
             {Object.keys(fields).length > 0 && (
               <p role="alert" className="sr-only">
-                Revisa los campos marcados.
+                Please review the highlighted fields.
               </p>
             )}
             <div className="flex justify-end gap-2">
@@ -228,10 +228,10 @@ export function CreateDialog({
                 disabled={busy}
                 onClick={() => toggle(false)}
               >
-                Cancelar
+                Cancel
               </Button>
               <Button type="submit" disabled={busy} aria-busy={busy}>
-                {busy ? "Guardando…" : "Guardar"}
+                {busy ? "Saving…" : "Save"}
               </Button>
             </div>
           </form>

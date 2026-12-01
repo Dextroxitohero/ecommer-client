@@ -27,7 +27,7 @@ export function Gallery({
             <button
               className="photo"
               key={img.id}
-              aria-label={"Ver imagen " + (i + 1)}
+              aria-label={"View image " + (i + 1)}
               aria-pressed={index === i}
               onClick={() => setIndex(i)}
             >
@@ -47,7 +47,7 @@ export function Gallery({
           <Dialog>
             <DialogTrigger
               className="absolute bottom-3 right-3 rounded-full bg-white p-3"
-              aria-label="Ampliar imagen"
+              aria-label="Enlarge image"
             >
               <Expand size={18} />
             </DialogTrigger>
