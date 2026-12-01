@@ -39,10 +39,10 @@ A responsive fashion and accessories catalog built with Next.js. It renders the 
    npm run dev
    ```
 
-   Open [http://localhost:3001](http://localhost:3001).
+   Open [http://localhost:3000](http://localhost:3000).
 
    For a production build, run `npm run build` and then `npm start`.
 
-5. _(Optional)_ To use the admin panel, set `ENABLE_DEMO_ADMIN=true` in both this app's `.env.local` and the API's `.env`, restart both, and open [http://localhost:3001/admin](http://localhost:3001/admin). The panel has no authentication and is intended for local use only.
+5. _(Optional)_ To use the admin panel, set `ENABLE_DEMO_ADMIN=true` in both this app's `.env.local` and the API's `.env`, restart both, and open [http://localhost:3000/admin](http://localhost:3000/admin). The panel has no authentication and is intended for local use only.
 
 Other scripts: `npm run lint` and `npm run typecheck`.
